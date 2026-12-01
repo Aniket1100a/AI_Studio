@@ -1,0 +1,11 @@
+Django>=5.1
+streamlit>=1.50
+pandas>=2.2
+google-genai>=1.0
+pydantic>=2.7
+edge-tts>=7.0
+num2words>=0.5.13
+requests>=2.32
+python-dotenv>=1.0
+Pillow>=10.4
+pytest>=8.0

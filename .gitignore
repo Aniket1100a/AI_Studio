@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Django / SQLite
+backend/db.sqlite3
+backend/media/
+
+# Generated application media
+media/episodes/*/work/
+media/episodes/*/renders/
+media/episodes/*/output/
+media/episodes/*/final.mp4
+
+# IDE / OS
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# ComfyUI runtime and separate checkout
+ComfyUI/

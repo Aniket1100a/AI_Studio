@@ -1,0 +1,16 @@
+{
+  "1": {"class_type": "CheckpointLoaderSimple", "_meta": {"title": "CHECKPOINT"},
+        "inputs": {"ckpt_name": "sdxl_lightning_4step.safetensors"}},
+  "2": {"class_type": "LoraLoader", "_meta": {"title": "LORA"},
+        "inputs": {"model": ["1", 0], "clip": ["1", 1], "lora_name": "primal_blueprint.safetensors",
+                   "strength_model": 0.9, "strength_clip": 0.9}},
+  "3": {"class_type": "CLIPTextEncode", "_meta": {"title": "POSITIVE"}, "inputs": {"clip": ["2", 1], "text": ""}},
+  "4": {"class_type": "CLIPTextEncode", "_meta": {"title": "NEGATIVE"}, "inputs": {"clip": ["2", 1], "text": ""}},
+  "5": {"class_type": "EmptyLatentImage", "_meta": {"title": "LATENT"},
+        "inputs": {"width": 1344, "height": 768, "batch_size": 1}},
+  "6": {"class_type": "KSampler", "_meta": {"title": "SAMPLER"},
+        "inputs": {"model": ["2", 0], "positive": ["3", 0], "negative": ["4", 0], "latent_image": ["5", 0],
+                   "seed": 0, "steps": 4, "cfg": 1.0, "sampler_name": "euler", "scheduler": "sgm_uniform", "denoise": 1.0}},
+  "7": {"class_type": "VAEDecode", "_meta": {"title": "DECODE"}, "inputs": {"samples": ["6", 0], "vae": ["1", 2]}},
+  "8": {"class_type": "SaveImage", "_meta": {"title": "SAVE"}, "inputs": {"images": ["7", 0], "filename_prefix": "pb"}}
+}
